@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu Residence Velora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lounge chic de nuit, calme et précis, comme la carte imprimée de la maison.
+   IDEA: la carte en cuir de la Residence Velora devenue une carte numérique qu'on tient en main.
+   PICTURE: le mur d'eau doré de la salle en bandeau, le médaillon au centre, les photos de la carte en tête de rubrique.
+   COLOUR+TYPE: bleu nuit, or, ivoire (mêmes teintes jour et nuit) ; Cormorant Garamond titres, Montserrat texte.
+   LAYOUT: affiche, barre collante Restaurant/Bar + recherche + rubriques, listes à points de conduite, panier flottant. */
+:root{color-scheme:dark;--bg:#0a1224;--bg2:#0f1a33;--card:#131f3b;--ink:#f1ead8;--mute:#a9b0c2;--gold:#d6b25e;--gold2:#f0d58e;--line:#2a3555;--ok:#7fcf9a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0;line-height:1.05;text-wrap:balance}
+button{font:inherit}
+html{scroll-padding-top:150px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:min(70vh,560px);display:grid;place-items:center;text-align:center;padding:44px 18px 36px;overflow:hidden;border-bottom:1px solid #d6b25e55}
+.hero .bgi{position:absolute;inset:0;background:url(img/hero.jpg) center 30%/cover;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#0a122455,#0a1224 78%),linear-gradient(#0a122400 55%,#0a1224)}
+.hero .in{position:relative;z-index:1;display:grid;justify-items:center;gap:12px;max-width:640px}
+.lw{position:relative;width:clamp(116px,22vw,160px);aspect-ratio:1;animation:rise 1.1s ease-out both,float 5s ease-in-out 1.1s infinite}
+.lw::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,#d6b25e55,#d6b25e00 65%);animation:halo 3.2s ease-in-out infinite}
+.logo{position:relative;width:100%;height:auto;display:block;filter:drop-shadow(0 10px 30px #000a)}
+.lw::after{content:"";position:absolute;inset:0;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat;background:linear-gradient(110deg,transparent 35%,#fff7d6cc 50%,transparent 65%);background-size:300% 100%;background-position:150% 0;animation:shine 4s ease-in-out 1.4s infinite;pointer-events:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes halo{0%,100%{opacity:.45;transform:scale(.95)}50%{opacity:1;transform:scale(1.05)}}
+@keyframes shine{0%{background-position:150% 0}45%,100%{background-position:-50% 0}}
+#goMenu{position:relative;overflow:hidden;animation:pulse 2.4s ease-in-out infinite}
+#goMenu::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffffaa,transparent);transform:skewX(-20deg);animation:sweep 3s ease-in-out infinite}
+#goMenu:hover{transform:translateY(-2px)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #d6b25e88}50%{box-shadow:0 0 0 10px #d6b25e00}}
+@keyframes sweep{0%{left:-60%}60%,100%{left:130%}}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.hero .kick{color:var(--gold);font-size:13px;letter-spacing:.32em;text-transform:uppercase;margin:6px 0 0}
+.hero h1{font-family:Cinzel,'Cormorant Garamond',Georgia,serif;font-size:clamp(42px,8.5vw,78px);color:var(--gold2);letter-spacing:.12em;padding-left:.12em;font-weight:500}
+.hero h1 small{font-family:'Cormorant Garamond',Georgia,serif}
+.hero h1 small{display:block;font-size:max(13px,.22em);letter-spacing:.55em;padding-left:.55em;color:var(--gold);margin-bottom:10px;font-weight:500}
+.hero p.l{color:#cfd4e0;margin:4px 0 10px;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--gold);color:var(--ink);background:transparent;text-decoration:none;font-weight:600;font-size:15px;cursor:pointer}
+.btn.gold{background:var(--gold);color:#0a1224;border-color:var(--gold)}
+.btn:focus-visible,.q:focus-visible,.card:focus-visible,.back:focus-visible,.pn a:focus-visible,.res a:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+[hidden]{display:none!important}
+</style>
+<div id="home">
+<header class="hero">
+  <div class="bgi" aria-hidden="true"></div>
+  <div class="in">
+    <div class="lw"><img class="logo" src="img/logo.png" alt="Médaillon Residence Velora" width="240" height="240"></div>
+    <h1><small>Residence</small>Velora</h1>
+    <p class="kick">Bar · Restaurant · Appartements meublés</p>
+    <p class="l">Cuisine du monde, saveurs du pays, grands vins et champagnes, dans un cadre chic au cœur de Yaoundé.</p>
+    <div class="cta">
+      <a class="btn gold" href="#carte" id="goMenu">Voir la carte <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</header>
+<div class="ann" id="ann" hidden><div><b aria-hidden="true">✦</b><p id="annT"></p></div></div>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
+.sbar{position:sticky;top:0;z-index:20;background:#0a1224f2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0}
+.q{width:100%;font:16px Montserrat,sans-serif;padding:0 18px;min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+.grp{padding:30px 0 6px}
+.grp h2{font-size:clamp(34px,5.5vw,48px);color:var(--gold2)}
+.grp .sub{color:var(--mute);font-size:14px;margin:6px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}@media(min-width:700px){.cards{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}}
+.card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:136px;padding:14px;border-radius:16px;border:1px solid #d6b25e55;background:linear-gradient(160deg,#16244a,#0d1730);color:var(--ink);text-decoration:none;overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.card .bgc{position:absolute;inset:0;background-size:cover;background-position:center}
+.card .bgc::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a122422 20%,#0a1224ee 88%)}
+.card .wm{position:absolute;right:-18px;top:-18px;width:110px;opacity:.12}
+.card b{position:relative;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(22px,3vw,27px);padding-right:18px;line-height:1.05;color:var(--gold2)}
+.card span{position:relative;color:#cfd4e0;font-size:13px;margin-top:4px}
+.card i{position:absolute;right:14px;bottom:14px;font-style:normal;color:var(--gold);font-size:20px}
+.res{padding:18px 0}
+.res a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-bottom:1px dashed var(--line);color:var(--ink);text-decoration:none}
+.res small{grid-column:1/-1;color:var(--gold);font-size:12px}
+.res .p{color:var(--gold);font-weight:700;white-space:nowrap}
+.empty{padding:50px 0;color:var(--mute);text-align:center}
+</style>
+<div class="sbar" id="carte"><div class="wrap"><input class="q" id="q" type="search" placeholder="Chercher un plat, une boisson…" aria-label="Rechercher dans la carte"></div></div>
+<main class="wrap" id="grid"></main>
+</div>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:#0a1224f2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:62px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--gold);color:var(--gold2);text-decoration:none;font-weight:600;font-size:14px;flex:none}
+.top img{width:40px;height:40px;margin-left:auto}
+.top .tt{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ban{position:relative;height:clamp(170px,30vw,260px);display:flex;align-items:flex-end;border-bottom:1px solid #d6b25e55;background:linear-gradient(160deg,#16244a,#0a1224)}
+.ban .bgc{position:absolute;inset:0;background-size:cover;background-position:center}
+.ban .bgc::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a122433,#0a1224 92%)}
+.ban .wrap{position:relative;width:100%;padding-bottom:22px}
+.ban small{color:var(--gold);font-size:13px;letter-spacing:.28em;text-transform:uppercase}
+.ban h2{font-size:clamp(40px,7vw,64px);color:var(--gold2);margin-top:6px}
+.ban p{color:#cfd4e0;margin:6px 0 0;font-size:15px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));column-gap:44px;padding:14px 0 10px}
+.it{display:grid;gap:4px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.it.ph{grid-template-columns:72px minmax(0,1fr);column-gap:14px;align-items:center}.it.ph>.pic{grid-row:1/span 3;width:72px;height:72px;border-radius:12px;object-fit:cover;border:1px solid #d6b25e55}.it.ph>*:not(.pic){grid-column:2}
+.hero .bgi video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;grid-column:1/-1}
+.mrow img{width:52px;height:52px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
+.mbtn{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:13px}
+.hprev{width:100%;max-width:420px;aspect-ratio:16/7;border-radius:12px;border:1px solid var(--line);background:#0d1730 url(img/hero.jpg) center/cover;overflow:hidden;position:relative}
+.hprev video{width:100%;height:100%;object-fit:cover}
+.it .row{display:flex;align-items:baseline;gap:8px}
+.it .n{font-weight:500}
+.it .dots{flex:1;border-bottom:1px dotted #d6b25e88;transform:translateY(-4px);min-width:14px}
+.it .p{white-space:nowrap;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.it .p.ask{font-weight:500;color:var(--mute);font-size:13px}
+.it .d{color:var(--mute);font-size:14px;font-style:italic}
+.sizes{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{min-height:36px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:0 14px;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.chip b{color:var(--gold)}
+.pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:24px 0 48px}
+.pn a{display:grid;gap:2px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-decoration:none;min-height:64px}
+.pn a:hover{border-color:var(--gold)}
+.pn a small{color:var(--mute);font-size:12px}
+.pn a b{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--gold2);font-weight:600}
+.pn a.nx{text-align:right;grid-column:2}
+</style>
+<div id="page" hidden>
+  <div class="top"><div class="wrap"><a class="back" href="#carte">← La carte</a><span class="tt" id="pTitle"></span><img src="img/logo.png" alt="" width="40" height="40"></div></div>
+  <div class="ban"><div class="bgc" id="pImg"></div><div class="wrap"><small id="pGrp"></small><h2 id="pH"></h2><p id="pSub"></p></div></div>
+  <main class="wrap"><div class="list" id="pList"></div><nav class="pn" id="pNav" aria-label="Rubriques voisines"></nav></main>
+</div>
+
+<style>
+.adm{max-width:900px;margin:0 auto;padding:0 max(4vw,14px) 60px}
+.adm h2{font-size:clamp(34px,5vw,46px);color:var(--gold2);margin:26px 0 6px}
+.adm .info{color:var(--mute);font-size:14px;margin:0 0 16px;max-width:70ch}
+.adm .bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.adm select,.adm input,.adm textarea{font:16px Montserrat,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px}
+.adm select{flex:1 1 220px}
+.adm input:focus-visible,.adm select:focus-visible,.adm button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.ar{display:grid;grid-template-columns:minmax(0,1fr) 130px repeat(5,auto);gap:8px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.ar .nm{width:100%}.ar .pr{width:100%;text-align:right}
+.ar .ds{grid-column:1/-1;width:100%;min-height:38px;font-size:14px}
+.ar .sz{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.ar .sz label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.ar .sz input{width:110px;text-align:right}
+.tg{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);white-space:nowrap}
+.tg input{width:20px;height:20px;min-height:0;accent-color:var(--gold)}
+.del{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:#ff9d8a;font-size:18px;cursor:pointer}
+.abtn{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold2);font-weight:600;cursor:pointer}
+.abtn.gold{background:var(--gold);color:#0a1224}
+.stat{font-size:14px;color:var(--ok);min-height:1.2em}
+.stat.bad{color:#ff9d8a}
+@media(max-width:760px){.ar{grid-template-columns:minmax(0,1fr) 110px}.ar .tg,.ar .bsel{grid-column:1/-1}.ar .bsel{justify-self:start}}
+.it.off .n,.it.off .p{opacity:.45;text-decoration:line-through}
+.bd{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:linear-gradient(135deg,#f0d58e,#c99a3e);color:#0a1224;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.bd.nv{background:none;border:1px solid var(--gold);color:var(--gold2)}
+.ann{max-width:1240px;margin:18px auto 0;padding:0 max(4vw,14px)}
+.ann>div{position:relative;overflow:hidden;display:flex;gap:12px;align-items:center;padding:14px 18px;border-radius:16px;background:linear-gradient(120deg,#d6b25e,#f0d58e 50%,#c99a3e);color:#0a1224;font-weight:600}
+.ann>div::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,#ffffff88,transparent);transform:skewX(-20deg);animation:sweep 4s ease-in-out infinite}
+.ann b{font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1}
+.ann p{margin:0;font-size:15px}
+.cr{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.cr .th{width:52px;height:52px;border-radius:10px;background:#16244a center/cover;border:1px solid var(--line)}
+.cr .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.cr small{color:var(--mute);font-size:12px}
+.mv{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.mv:disabled{opacity:.3}
+.ar .bsel{min-height:40px;font-size:13px}
+@media(max-width:560px){.cr{grid-template-columns:52px minmax(0,1fr)}.cr .acts{grid-column:1/-1;justify-content:flex-start}}
+.it .ep{font-size:12px;color:#ff9d8a;font-weight:600;white-space:nowrap}
+</style>
+<div id="admin" hidden>
+  <div class="top"><div class="wrap"><a class="back" href="#carte">← La carte</a><span class="tt">Administration</span><button class="back" id="logout" type="button" style="margin-left:auto;background:none;cursor:pointer;font:inherit;font-weight:600;font-size:14px">Déconnexion</button><img src="img/logo.png" alt="" width="40" height="40"></div></div>
+  <div class="adm" id="admBody"><p class="info">Chargement…</p></div>
+</div>
+
+<style>
+.find{max-width:1240px;margin:0 auto;padding:10px max(4vw,14px) 40px}
+.fcard{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border:1px solid #d6b25e66;border-radius:20px;overflow:hidden;background:var(--bg2)}
+.fmap{position:relative;min-height:230px;background:#0d1730}
+.fmap svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.fpin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);animation:drop 1s ease-out both}
+@keyframes drop{from{opacity:0;transform:translate(-50%,-140%)}to{opacity:1;transform:translate(-50%,-100%)}}
+.ftxt{padding:24px;display:grid;gap:10px;align-content:center}
+.ftxt h2{font-size:clamp(32px,5vw,44px);color:var(--gold2)}
+.ftxt p{margin:0;color:#cfd4e0}
+.ftxt .btn{justify-self:start;margin-top:6px}
+.socs{display:flex;flex-wrap:wrap;gap:8px;justify-content:inherit}
+.soc{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--gold);color:var(--gold2);text-decoration:none;font-size:14px;font-weight:600}
+.soc:hover{background:#d6b25e22}.soc:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+@media(max-width:700px){.fcard{grid-template-columns:1fr}}
+</style>
+<section class="find" id="acces" aria-labelledby="findH">
+  <div class="fcard">
+    <a class="fmap" href="https://maps.app.goo.gl/9UKwwbtM28t64SfH9" target="_blank" rel="noopener" aria-label="Ouvrir l'itinéraire dans Google Maps">
+      <svg class="bg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="260" fill="#0d1730"/>
+        <g fill="#13214a"><rect x="20" y="20" width="110" height="70" rx="6"/><rect x="150" y="14" width="90" height="56" rx="6"/><rect x="262" y="26" width="120" height="74" rx="6"/><rect x="26" y="150" width="96" height="88" rx="6"/><rect x="246" y="150" width="140" height="90" rx="6"/></g>
+        <g fill="none" stroke="#2a3a6a" stroke-width="14" stroke-linecap="round"><path d="M-10 120 C 90 110, 150 132, 230 118 S 360 104, 420 116"/><path d="M196 -10 C 190 70, 206 150, 192 270"/></g>
+        <g fill="none" stroke="#d6b25e" stroke-width="2" stroke-dasharray="6 7" opacity=".7"><path d="M-10 120 C 90 110, 150 132, 230 118 S 360 104, 420 116"/></g>
+        <rect x="140" y="146" width="84" height="40" rx="6" fill="#1b2a55" stroke="#d6b25e55"/>
+        <text x="182" y="170" text-anchor="middle" fill="#a9b0c2" font-family="Montserrat,sans-serif" font-size="10">Hôpital Le Jourdain</text>
+      </svg>
+      <svg class="fpin" width="46" height="60" viewBox="0 0 46 60" aria-hidden="true"><path d="M23 58C23 58 44 34 44 21A21 21 0 0 0 2 21C2 34 23 58 23 58Z" fill="#d6b25e"/><circle cx="23" cy="21" r="8" fill="#0a1224"/></svg>
+    </a>
+    <div class="ftxt">
+      <h2 id="findH">Nous trouver</h2>
+      <p>Quartier Province, à côté de l'hôpital Le Jourdain, Yaoundé.</p>
+      <p>Réservations : <span style="white-space:nowrap">698 98 81 81</span> · <span style="white-space:nowrap">677 39 13 23</span></p>
+      <a class="btn gold" href="https://maps.app.goo.gl/9UKwwbtM28t64SfH9" target="_blank" rel="noopener">Itinéraire Google Maps</a>
+      <p style="margin-top:8px">Suivez-nous</p>
+      <div class="socs"><a class="soc" href="https://www.facebook.com/share/1A7B9d2x67/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14 8h2.5V4.5H14c-2.5 0-4 1.6-4 4V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V8.7c0-.4.2-.7.5-.7z" fill="currentColor"/></svg><span>residencevelora</span></a><a class="soc" href="https://www.instagram.com/residencevelora237" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span>@residencevelora237</span></a><a class="soc tt" hidden href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M16.5 3c.4 2.2 1.8 3.6 4 3.9v3.2c-1.5 0-2.9-.4-4-1.2v6.3c0 3.2-2.6 5.8-5.8 5.8S5 18.4 5 15.2s2.6-5.8 5.8-5.8c.3 0 .6 0 .9.1v3.3a2.6 2.6 0 1 0 1.6 2.4V3h3.2z" fill="currentColor"/></svg><span>TikTok</span></a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--bg2);border-top:1px solid #d6b25e55;text-align:center;padding:40px 18px 48px;color:#cfd4e0;font-size:15px}
+footer img{width:84px;height:84px}
+footer h3{font-size:30px;color:var(--gold2);margin:10px 0 6px}
+footer .tel{font-weight:700;color:var(--gold);font-size:19px;letter-spacing:.02em;margin:8px 0}
+footer .tel a{color:inherit;text-decoration:none}
+footer .sm{color:var(--mute);font-size:13px;margin-top:14px}
+</style>
+<footer>
+  <img src="img/logo.png" alt="" width="84" height="84">
+  <h3>Merci de votre visite</h3>
+  <div><a href="https://maps.app.goo.gl/9UKwwbtM28t64SfH9" target="_blank" rel="noopener" style="color:inherit">Province, à côté de l'hôpital Le Jourdain · Yaoundé</a></div>
+  <div class="tel"><a href="tel:+237698988181">698 98 81 81</a> · <a href="tel:+237677391323">677 39 13 23</a></div>
+  <div class="socs" style="justify-content:center;margin:12px 0"><a class="soc" href="https://www.facebook.com/share/1A7B9d2x67/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14 8h2.5V4.5H14c-2.5 0-4 1.6-4 4V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V8.7c0-.4.2-.7.5-.7z" fill="currentColor"/></svg><span>residencevelora</span></a><a class="soc" href="https://www.instagram.com/residencevelora237" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span>@residencevelora237</span></a><a class="soc tt" hidden href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M16.5 3c.4 2.2 1.8 3.6 4 3.9v3.2c-1.5 0-2.9-.4-4-1.2v6.3c0 3.2-2.6 5.8-5.8 5.8S5 18.4 5 15.2s2.6-5.8 5.8-5.8c.3 0 .6 0 .9.1v3.3a2.6 2.6 0 1 0 1.6 2.4V3h3.2z" fill="currentColor"/></svg><span>TikTok</span></a></div>
+  <div>Appartements meublés disponibles : renseignez-vous au même numéro.</div>
+  <div class="sm">Prix en FCFA. Disponibilité selon arrivage ; les prix « sur demande » vous sont communiqués par notre équipe.</div>
+</footer>
+<style>
+.wa-fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:50;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px #0009;text-decoration:none;animation:waBob 2.6s ease-in-out infinite}
+.wa-fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:waRing 2.2s ease-out infinite}
+.wa-fab:focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
+.wa-fab .lbl2{position:absolute;right:70px;white-space:nowrap;background:var(--card);color:var(--ink);border:1px solid #25d36688;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;opacity:0;transform:translateX(8px);transition:.25s;pointer-events:none}
+.wa-fab:hover .lbl2,.wa-fab.hint .lbl2{opacity:1;transform:none}
+@keyframes waBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes waRing{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+</style>
+<a class="wa-fab" id="waFab" href="https://wa.me/237698988181?text=Bonjour%20Residence%20Velora" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp">
+  <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.8.4-.3.3-1.1 1-1.1 2.5s1.1 2.9 1.3 3.1c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.7-.4z"/></svg>
+  <span class="lbl2">Écrivez-nous</span>
+</a>
+
+<script>
+{
+const R='r',B='b';
+const C=[
+{g:R,id:'entrees',t:'Entrées',img:'entrees',i:[['Salade de crudités',4000],['Salade composée',4000],['Avocat crevettes',6000],['Salade macédoine',4000],['Salade César',6000],['Salade fermière',5000],['Salade du chef',5000]]},
+{g:R,id:'poulets',t:'Poulets',img:'poulet',s:'Choisissez la portion : entier, ½ ou ¼',i:[
+ ['Poulet basquaise',{'Entier':10000,'½':6000,'¼':4000}],['Poulet braisé',{'Entier':10000,'½':6000,'¼':5000}],['Poulet au curry',{'Entier':15000,'½':8000,'¼':5000}],['Poulet pané',{'Entier':12000,'½':7000}],['Poulet DG',{'Entier':10000,'½':6000,'¼':4000}],['Poulet mayo',{'Entier':10000,'½':6000,'¼':5000}],['Poulet Alfredo',{'¼':6500}],['Crispy de poulet',{'¼':6000}],['Brochette de poulet',5000]]},
+{g:R,id:'pizzas',t:'Pizzas',i:[['Végétarienne',5000],['Carnivore',8000,'Viande hachée'],['Suprême au poulet',9500],['4 Saisons',9500],['Tropical',10000],['Fait maison',12000],['Fruits de mer',12000]]},
+{g:R,id:'poissons',t:'Poissons',img:'poisson',i:[['Filet de capitaine impérial',8500],['Capitaine grillé',7500],['Capitaine sauté',8500],['Capitaine provençale',7500],['Bar braisé',8000],['Bar sauce crème',8500],['Sole meunière',10000],['Sole braisée',10000],['Sole grillée',8500],['Papillote de bar',8500],['Carpe braisée',6000],['Bouillon de carpe',6000],['Brochette de capitaine',6000],['Ndomba de silure',6000],['Silure braisé',6000]]},
+{g:R,id:'mer',img:'mer',t:'Fruits de mer',i:[['Crevettes à l\'ail',7500],['Crevettes sauce crème',8500],['Crevettes provençale',7500],['Gambas grillées',10000],['Gambas à l\'ail',10000],['Gambas provençale',12000],['Gambas à la crème fraîche',12000]]},
+{g:R,id:'africain',t:'Plats africains',img:'afrique',i:[['Ndolè viande',5000],['Ndolè crevettes',6500],['Ndolè poisson',6500],['Ndolè royal',8000],['Légumes sautés viande',5000],['Légumes sautés poisson',6000]]},
+{g:R,id:'boeuf',img:'boeuf',t:'Viande de bœuf',i:[['Émincé de bœuf aux légumes',4000],['Boulettes de viande sauce provençale',4000],['Steak grillé au poivre',6500],['Brochette de bœuf',5000],['Tripes de bœuf sautées',5000],['Tripes basquaise',5000],['Tripes provençale',5000],['Rognons sautés',7000],['Rognons à la crème fraîche',8500]]},
+{g:R,id:'porc',img:'porc',t:'Porc',i:[['Rôti de porc fumé',6500],['Rôti de porc',5000],['Côte de porc grillée',6500]]},
+{g:R,id:'pates',img:'pates',t:'Pâtes & riz',i:[['Tagliatelles Alfredo',8500],['Pâtes aux crevettes',8500],['Pâtes à l\'ail',6000],['Pâtes bolognaise',6000],['Riz maison',5000]]},
+{g:R,id:'accomp',img:'accomp',t:'Accompagnements',s:'En supplément',i:[['Riz au thym',1000],['Pommes sautées à l\'ail',1000],['Pommes rissolées',1000],['Frites de pomme',1000],['Frites de plantain',1000],['Plantain tapé',1000],['Plantain vapeur',1000],['Miondo',1000],['Bâton de manioc',1000],['Jardinière de légumes',1000]]},
+{g:R,id:'sauces',img:'sauces',t:'Sauces',s:'En supplément',i:[['Sauce crème',2000],['Sauce provençale',1000],['Sauce basquaise',1000],['Sauce au poivre',1500],['Sauce verte',1000],['Sauce à l\'ail',1500]]},
+{g:R,id:'dessert',img:'dessert',t:'Dessert',i:[['Assiette de fruits',3000]]},
+
+{g:B,id:'cocktails',t:'Cocktails alcoolisés',img:'cocktail',i:[['Mai Tai',5000,'Rhum blanc, Grand Marnier, sirop de sucre, citron vert'],['Long Island',5000,'Gin, tequila, vodka, citron, Coca-Cola'],['Tequila Sunrise',5000,'Tequila, jus d\'orange, sirop de grenadine'],['Margarita glacée',5000,'Tequila, triple sec, citron vert, sirop'],['Mojito',5000],['Mojito classique',5000],['Sex on the Beach',5000],['Piña Colada',5000]]},
+{g:B,id:'verre',img:'verre',t:'Whisky au verre',i:[['Red Label',3000],['Chivas, Jack Daniel\'s, Dewar\'s 15 ans, Black Label',4500],['Double Black, Glenfiddich, Jack Daniel\'s Honey',5000],['Gold Label, Gold Reserve, Platinum, Chivas 18 ans',8000]]},
+{g:B,id:'digestifs',img:'cognac',t:'Digestifs',i:[['Baileys',3000],['Amarula',3000],['Cognac VSOP',6000],['Cognac XO',10000]]},
+{g:B,id:'champagnes',t:'Champagnes',img:'champagne',s:'La bouteille',i:[['Bel Ami',40000],['Moët & Chandon Brut',60000],['Moët & Chandon Nectar',70000],['Ruinart Brut',70000],['Veuve Clicquot Brut',80000],['Veuve Clicquot Rosé',90000],['Ruinart Blanc de Blancs',100000],['Dom Pérignon',210000]]},
+{g:B,id:'w12',img:'w12',t:'Whisky 12 & 15 ans',s:'La bouteille',i:[['Red Label',45000],['Jack Daniel\'s 70 cl',50000],['Chivas 1 L',55000],['Monkey Shoulder',55000],['Glenmorangie',60000],['Gentleman Jack',60000],['Dewar\'s 15 ans',60000],['Jack Daniel\'s Honey 1 L',70000],['Glenfiddich',75000],['Macallan',130000]]},
+{g:B,id:'w18',img:'w18',t:'Whisky 18 ans & prestige',s:'La bouteille',i:[['Double Black 70 cl',70000],['Chivas 70 cl',80000],['Double Black 1 L',80000],['Johnnie Walker',80000],['Gold Label',90000],['Platinum',100000],['Chivas 1 L',100000]]},
+{g:B,id:'rouges',img:'rouges',t:'Vins rouges',s:'La bouteille',i:[['Tour de Cantelou',15000],['Asconi Agor',15000],['Louis Eschenauer',20000],['Rio Rindo',20000],['Maison Castel',25000,'Cabernet Sauvignon'],['Château Bareyres',25000],['Ferlande',30000],['Haut-Médoc',30000]]},
+{g:B,id:'blancs',img:'blancs',t:'Vins blancs & rosés',s:'La bouteille',i:[['J.P. Chenet Blanc',15000],['J.P. Chenet Rosé',15000],['Miramon',15000],['Nua Moscato',20000],['Martini Blanc',20000],['Martini Rosé',20000],['Monbazillac',25000],['Santero Rosé',25000],['Santero Blanc',25000],['Sauvignon Blanc',30000],['Louis Eschenauer',null]]},
+{g:B,id:'cognac',img:'cognac',t:'Cognac & liqueur',s:'La bouteille',i:[['Disaronno',45000],['Hennessy 70 cl',70000],['Hennessy 1 L',130000]]},
+{g:B,id:'vodka',img:'vodka',t:'Vodka',s:'La bouteille',i:[['Absolut Citron 1 L',50000],['Absolut Menthe 1 L',50000],['AU Vodka',70000],['Beluga 70 cl',70000],['Belvedere 1 L',80000],['Beluga 1 L',80000],['Belvedere 1,75 L',140000]]},
+{g:B,id:'cremes',img:'cremes',t:'Crèmes de whisky',s:'La bouteille',i:[['Baileys',25000],['Amarula',30000]]},
+{g:B,id:'gazeuses',img:'gazeuses',t:'Boissons gazeuses',i:[['Coca-Cola, Sprite, Fanta, D\'jino',1000],['Schweppes Tonic',1000],['Malta Guinness',2000],['Perrier',2000],['Red Bull',2000]]},
+{g:B,id:'bieres',img:'bieres',t:'Bières',i:[['Petite bière',2000,'33 Export, Castel, Mutzig, Guinness, Heineken, Corona, Ice, Skol']]},
+{g:B,id:'jus',img:'jus',t:'Jus & eaux',i:[['Extra Fresco',1000,'Mangue, goyave, raisin, ananas'],['Eau minérale',1000],['Awae',1500]]},
+{g:B,id:'sansalcool',img:'sansalcool',t:'Cocktails sans alcool',i:[['Menthe à l\'eau',2000],['Diabolo',2000,'Menthe ou grenadine'],['Lait à la menthe',2500],['Limonade',3000],['Jus frais',3000,'Orange, ananas, corossol'],['Jus cocktail',4000],['Milkshake',4000,'Chocolat, vanille, fraise, Oreo']]},
+{g:B,id:'thes',img:'thes',t:'Thés',i:[['Thé vert',2000],['Thé gingembre (djindja)',2000],['Thé citron',2000]]}
+];
+const $=id=>document.getElementById(id);
+const ID_RE=/^([A-Za-z0-9_-]{1,80}|https:\/\/[a-z0-9.-]+\.public\.blob\.vercel-storage\.com\/[\w\-.\/%]+)$/;
+const blob=id=>/^https:/.test(id)?id:'img/'+encodeURIComponent(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fm=n=>n.toLocaleString('fr-FR').replace(/\s| /g,' ')+' F';
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+const D={};C.forEach(c=>{c.i=c.i.map(x=>{const sz=x[1]&&typeof x[1]==='object';return{n:x[0],p:sz?null:x[1],s:sz?x[1]:null,d:x[2]||'',off:false}});D[c.id]=JSON.parse(JSON.stringify(c.i))});
+const BASE=C.map(c=>({...c,i:[]}));
+const byId={};C.forEach((c,k)=>{c.k=k;byId[c.id]=c});
+let ST={};
+const RES=new Set(['reglages','structure','admin','carte','acces']);
+function rebuild(docs){
+  const st=docs.structure||{};ST=st;
+  let list=BASE.map(c=>({...c}));
+  (Array.isArray(st.custom)?st.custom:[]).forEach(x=>{if(x&&typeof x.id==='string'&&ID_RE.test(x.id)&&!RES.has(x.id)&&!list.some(c=>c.id===x.id))list.push({g:x.g===B?B:R,id:x.id,t:'Rubrique',i:[]})});
+  const del=new Set(Array.isArray(st.del)?st.del:[]);list=list.filter(c=>!del.has(c.id));
+  const ren=st.ren&&typeof st.ren==='object'?st.ren:{},img=st.img&&typeof st.img==='object'?st.img:{};
+  (Array.isArray(st.custom)?st.custom:[]).forEach(x=>{const c=list.find(c=>c.id===x?.id);if(c&&typeof x.t==='string')c.t=x.t.slice(0,60)});
+  list.forEach(c=>{if(typeof ren[c.id]==='string'&&ren[c.id].trim())c.t=ren[c.id].trim().slice(0,60);c.cov=typeof img[c.id]==='string'&&ID_RE.test(img[c.id])?img[c.id]:''});
+  if(Array.isArray(st.order)){const pos=new Map(st.order.map((id,i)=>[id,i]));list.sort((a,b)=>(pos.has(a.id)?pos.get(a.id):1e4)-(pos.has(b.id)?pos.get(b.id):1e4))}
+  list.forEach(c=>{c.i=JSON.parse(JSON.stringify(D[c.id]||[]));const v=clean(docs[c.id]?.items);if(v)c.i=v});
+  C.length=0;list.forEach((c,k)=>{c.k=k;C.push(c)});
+  for(const k in byId)delete byId[k];C.forEach(c=>byId[c.id]=c);
+}
+const GN={r:'Restaurant',b:'Bar'};
+const live=c=>c.i.filter(x=>!x.hide);
+const cnt=c=>{const n=live(c).length;return c.g===R?n+(n>1?' plats':' plat'):n+(n>1?' références':' référence')};
+const grid=$('grid'),q=$('q');
+function priceTxt(v){return v==null?'Sur demande':fm(v)}
+function rowHTML(x){
+  const pic=x.img?`<img class="pic" src="${blob(x.img)}" alt="" loading="lazy">`:'';
+  return rowHTML0(x).replace('<div class="it','<div class="it'+(pic?' ph':'')).replace(/^(<div[^>]*>)/,'$1'+pic);
+}
+function rowHTML0(x){
+  const name=esc(x.n)+(x.b==='coeur'?'<span class="bd">Coup de cœur</span>':x.b==='nouveau'?'<span class="bd nv">Nouveau</span>':''),d=x.d?`<span class="d">${esc(x.d)}</span>`:'',ep=x.off?'<span class="ep">Épuisé</span>':'';
+  if(x.s)return `<div class="it${x.off?' off':''}"><div class="row"><span class="n">${name}</span>${ep}</div><div class="sizes">${Object.entries(x.s).map(([s,p])=>`<span class="chip">${s==='Entier'?'Entier':esc(s)+' poulet'} <b>${fm(+p)}</b></span>`).join('')}</div></div>`;
+  return `<div class="it${x.off?' off':''}"><div class="row"><span class="n">${name}</span><span class="dots"></span>${ep}<span class="p${x.p==null?' ask':''}">${priceTxt(x.p)}</span></div>${d}</div>`;
+}
+const cover=c=>c.cov?blob(c.cov):c.img?'img/'+c.img+'.jpg':'';
+function card(c){return `<a class="card" href="#${c.id}">${cover(c)?`<span class="bgc" style="background-image:url('${cover(c)}')"></span>`:'<img class="wm" src="img/logo.png" alt="">'}<b>${esc(c.t)}</b><span>${cnt(c)}</span><i aria-hidden="true">→</i></a>`}
+function drawHome(){
+  const t=norm(q.value.trim());
+  if(!t){grid.innerHTML=[R,B].map(g=>`<section class="grp"><h2>${GN[g]}</h2><p class="sub">${g===R?'Entrées, poulets, poissons, saveurs d\'Afrique et plus':'Champagnes, whiskies, vins, cocktails et boissons fraîches'}</p><div class="cards">${C.filter(c=>c.g===g&&live(c).length).map(card).join('')}</div></section>`).join('');return}
+  const hits=[];C.forEach(c=>live(c).forEach(x=>{if(norm(x.n+' '+x.d+' '+c.t).includes(t))hits.push([c,x])}));
+  grid.innerHTML=hits.length?`<div class="res">${hits.map(([c,x])=>{const v=x.off?'Épuisé':x.s?'dès '+fm(Math.min(...Object.values(x.s).map(Number))):priceTxt(x.p);return `<a href="#${c.id}"><small>${GN[c.g]} · ${esc(c.t)}</small><span>${esc(x.n)}</span><span class="p">${v}</span></a>`}).join('')}</div>`:'<p class="empty">Rien ne correspond à cette recherche.</p>';
+}
+function drawPage(c){
+  $('pTitle').textContent=c.t;$('pH').textContent=c.t;$('pGrp').textContent=GN[c.g];$('pSub').textContent=cnt(c)+(c.s?' · '+c.s:'');
+  $('pImg').style.backgroundImage=cover(c)?`url('${cover(c)}')`:'none';
+  $('pList').innerHTML=live(c).map(rowHTML).join('');
+  const pr=C[c.k-1],nx=C[c.k+1];
+  $('pNav').innerHTML=(pr?`<a href="#${pr.id}"><small>← Précédent</small><b>${esc(pr.t)}</b></a>`:'')+(nx?`<a class="nx" href="#${nx.id}"><small>Suivant →</small><b>${esc(nx.t)}</b></a>`:'');
+  document.title=c.t+' · Residence Velora';
+}
+let view='';
+function route(){
+  const h=location.hash.slice(1),c=byId[h],ad=h==='admin';view=ad?'admin':c?'page':'home';
+  $('home').hidden=!!c||ad;$('waFab').hidden=ad;$('acces').hidden=!!c||ad;$('page').hidden=!c;$('admin').hidden=!ad;
+  if(c){drawPage(c);scrollTo(0,0)}
+  else if(ad){document.title='Administration · Residence Velora';scrollTo(0,0);openAdmin()}
+  else{drawHome();document.title='Menu Residence Velora';if(h==='carte')requestAnimationFrame(()=>$('carte').scrollIntoView())}
+}
+function refresh(){if(view==='home')drawHome();else if(view==='page')drawPage(byId[location.hash.slice(1)])}
+q.addEventListener('input',drawHome);
+addEventListener('hashchange',route);
+$('goMenu').addEventListener('click',e=>{if(location.hash==='#carte'){e.preventDefault();$('carte').scrollIntoView({behavior:'smooth'})}});
+
+/* ---- réglages : WhatsApp & TikTok ---- */
+const SDEF={ann:null,hero:null,wa:'237698988181',msg:'Bonjour Residence Velora, je souhaite avoir des informations.',tt:'https://www.tiktok.com/@rsidence.velora'};
+let SET={...SDEF};
+const waNum=v=>{let d=String(v||'').replace(/\D/g,'');if(d.length===9)d='237'+d;return d.length>=8&&d.length<=15?d:''};
+const ttUrl=v=>{v=String(v||'').trim();if(!v)return'';if(/^@?[\w.]{2,30}$/.test(v))return'https://www.tiktok.com/@'+v.replace(/^@/,'');return /^https:\/\/(www\.|vm\.|vt\.)?tiktok\.com\//i.test(v)?v:''};
+function applyHero(){
+  const b=document.querySelector('.hero .bgi'),h=SET.hero;b.innerHTML='';
+  if(!h){b.style.backgroundImage='';return}
+  if(h.t==='video'){b.style.backgroundImage='none';const v=document.createElement('video');v.src=blob(h.id);v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');b.appendChild(v);v.play().catch(()=>{})}
+  else b.style.backgroundImage='url("'+blob(h.id)+'")';
+}
+function applySet(){applyHero();{const a=SET.ann,on=!!(a&&a.on&&a.t.trim());$('ann').hidden=!on;if(on)$('annT').textContent=a.t}
+  const n=waNum(SET.wa)||SDEF.wa;$('waFab').href='https://wa.me/'+n+'?text='+encodeURIComponent(SET.msg||SDEF.msg);
+  const u=ttUrl(SET.tt),h=(u.match(/@([\w.]+)/)||[])[1];document.querySelectorAll('.soc.tt').forEach(a=>{a.hidden=!u;if(u){a.href=u;a.querySelector('span').textContent=h?'@'+h:'TikTok'}});
+}
+applySet();setTimeout(()=>{$('waFab').classList.add('hint');setTimeout(()=>$('waFab').classList.remove('hint'),3500)},2500);
+
+/* ---- données partagées (modifications de l'admin) ---- */
+/* ---- connexion au serveur (Vercel) ---- */
+const API={docs:{},subs:[],pw:''};
+try{API.pw=sessionStorage.getItem('velora-pw')||''}catch(e){}
+function emit(){const snap={docs:Object.entries(API.docs).map(([id,d])=>({id,data:()=>d}))};API.subs.forEach(f=>f(snap))}
+async function persist(){const r=await fetch('/api/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:API.pw,data:API.docs})});if(r.status===401){API.pw='';try{sessionStorage.removeItem('velora-pw')}catch(e){}throw new Error('Mot de passe expiré : reconnectez-vous.')}if(!r.ok)throw new Error('save')}
+const DB={collection:()=>({onSnapshot:(f,onErr)=>{API.subs.push(f);fetch('/api/menu',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(d=>{API.docs=d&&typeof d==='object'&&!Array.isArray(d)?d:{};emit()}).catch(()=>{API.docs={};emit()})}}),
+  doc:p=>{const id=p.split('/')[1];return{
+    set:async d=>{const had=id in API.docs,prev=API.docs[id];API.docs[id]=JSON.parse(JSON.stringify(d));try{await persist()}catch(e){if(had)API.docs[id]=prev;else delete API.docs[id];throw e}emit()},
+    delete:async()=>{const had=id in API.docs,prev=API.docs[id];delete API.docs[id];try{await persist()}catch(e){if(had)API.docs[id]=prev;throw e}emit()}}}};
+const ASSETS={upload:async f=>{const {upload}=await import('/lib/blob-client.js');const ext=((f.name||'').split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'');const r=await upload('media/velora-'+Date.now()+'.'+ext,f,{access:'public',handleUploadUrl:'/api/upload',clientPayload:API.pw,contentType:f.type});return{id:r.url}}};
+let db=null,dbState='wait';
+const clean=a=>Array.isArray(a)?a.filter(x=>x&&typeof x.n==='string').map(x=>({n:String(x.n).slice(0,120),p:typeof x.p==='number'&&isFinite(x.p)?x.p:null,s:x.s&&typeof x.s==='object'?Object.fromEntries(Object.entries(x.s).filter(([k,v])=>typeof v==='number'&&isFinite(v)).map(([k,v])=>[String(k).slice(0,12),v])):null,d:typeof x.d==='string'?x.d.slice(0,200):'',off:!!x.off,img:typeof x.img==='string'&&ID_RE.test(x.img)?x.img:'',b:x.b==='coeur'||x.b==='nouveau'?x.b:''})).map(x=>(x.s&&!Object.keys(x.s).length?{...x,s:null}:x)):null;
+(async()=>{
+  db=DB;
+  if(!db){dbState='none';if(view==='admin')openAdmin();return}
+  try{db.collection('menu').onSnapshot(snap=>{
+    const docs={};snap.docs.forEach(d=>{docs[d.id]=d.data()||{}});
+    const x=docs.reglages||{};
+    SET={...SDEF,wa:typeof x.wa==='string'?x.wa:SDEF.wa,hero:x.hero&&typeof x.hero.id==='string'&&ID_RE.test(x.hero.id)?{id:x.hero.id,t:x.hero.t==='video'?'video':'image'}:null,ann:x.ann&&typeof x.ann.t==='string'?{on:!!x.ann.on,t:x.ann.t.slice(0,160)}:null};
+    rebuild(docs);if(!byId[cur])cur=C[0]?.id;applySet();
+    dbState='ok';refresh();if(!dirtyS)draftS=null;if(!dirty)draft=null;if(view==='admin'&&!dirty&&!dirtyS)openAdmin();
+  },()=>{dbState='err';if(view==='admin')openAdmin()})}catch(e){dbState='err'}
+})();
+
+/* ---- administration ---- */
+let cur=C[0].id,draft=null,dirty=false,draftS=null,dirtyS=false;
+const saveSet=patch=>db.doc('menu/reglages').set({wa:waNum(SET.wa)||SDEF.wa,hero:SET.hero||null,ann:SET.ann||null,...patch,at:Date.now()});
+const newId=()=>'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const A=$('admBody');
+async function openAdmin(){
+  if(dbState==='wait'){A.innerHTML='<p class="info">Chargement…</p>';return}
+  if(!API.pw){A.innerHTML=`<h2>Connexion</h2><p class="info">Espace réservé au gérant de la Residence Velora.</p>
+  <form id="lgF" class="ar" style="grid-template-columns:minmax(0,1fr)"><label class="lbl" for="lgP">Mot de passe</label><input id="lgP" type="password" autocomplete="current-password" required><button class="abtn gold" type="submit" style="justify-self:start;margin-top:8px">Se connecter</button><p class="stat bad" id="lgS" role="status"></p></form>`;
+    $('lgF').addEventListener('submit',async e=>{e.preventDefault();const pw=$('lgP').value;$('lgS').textContent='';try{const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:pw})});if(!r.ok){$('lgS').textContent=r.status===401?'Mot de passe incorrect.':'Serveur indisponible.';return}API.pw=pw;try{sessionStorage.setItem('velora-pw',pw)}catch(e){}openAdmin()}catch(err){$('lgS').textContent='Serveur indisponible.'}});
+    $('lgP').focus();return}
+  assets=ASSETS;
+  drawAdmin();
+}
+function drawAdmin(){
+  const c=byId[cur];if(!draft)draft=JSON.parse(JSON.stringify(c.i));
+  A.innerHTML=`<h2>WhatsApp</h2><p class="info">Numéro du bouton WhatsApp flottant (avec ou sans 237).</p>
+  <div class="ar" style="grid-template-columns:minmax(0,1fr)"><label class="lbl" for="sWa">Numéro WhatsApp</label><input id="sWa" inputmode="tel" value="${esc(SET.wa)}" placeholder="698 98 81 81"></div>
+  <div class="bar2" style="margin-top:12px"><button class="abtn gold" id="sSave" type="button">Enregistrer le numéro</button></div><p class="stat" id="sStat" role="status"></p>
+  <h2>Annonce</h2><p class="info">Bandeau doré affiché sur l'accueil : soirée, happy hour, plat du jour… Décochez pour le masquer.</p>
+  <div class="ar" style="grid-template-columns:minmax(0,1fr)"><label class="tg" style="font-size:15px;color:var(--ink)"><input type="checkbox" id="anOn"${SET.ann&&SET.ann.on?' checked':''}>Afficher l'annonce</label><input id="anT" maxlength="160" value="${esc(SET.ann?SET.ann.t:'')}" placeholder="Ex. Soirée DJ ce samedi dès 21h"></div>
+  <div class="bar2" style="margin-top:12px"><button class="abtn gold" id="anSave" type="button">Enregistrer l'annonce</button></div><p class="stat" id="anStat" role="status"></p>
+  <h2>Rubriques</h2><p class="info">Renommez, réordonnez (↑ ↓), ajoutez une photo de couverture, créez ou supprimez une rubrique, puis enregistrez.</p>
+  <div id="cRows">${rubRows()}</div>
+  <div class="bar2" style="margin-top:12px"><select id="nG" aria-label="Carte de la nouvelle rubrique" style="flex:0 1 160px"><option value="r">Restaurant</option><option value="b">Bar</option></select><input id="nT" placeholder="Nom de la nouvelle rubrique" style="flex:1 1 200px"><button class="abtn" id="nAdd" type="button">+ Créer</button></div>
+  <div class="bar2" style="margin-top:8px"><button class="abtn gold" id="cSave" type="button">Enregistrer les rubriques</button><button class="abtn" id="cReset" type="button">Rubriques d'origine</button></div><p class="stat" id="cStat" role="status"></p>
+  <h2>Fond d'accueil</h2><p class="info">Image ou vidéo affichée derrière le logo. Vidéo conseillée : MP4, moins de 30 s et moins de 50 Mo, filmée à l'horizontale.</p>
+  <div class="hprev" id="hPrev">${SET.hero?(SET.hero.t==='video'?`<video src="${blob(SET.hero.id)}" muted loop autoplay playsinline></video>`:''):''}</div>
+  <div class="bar2" style="margin-top:12px"><label class="abtn gold" style="display:inline-flex;align-items:center">Importer une image ou vidéo<input type="file" id="hFile" accept="image/*,video/mp4,video/webm,video/quicktime" hidden></label>${SET.hero?'<button class="abtn" id="hReset" type="button">Remettre le fond d\'origine</button>':''}</div><p class="stat${hMsg[1]?' bad':''}" id="hStat" role="status">${esc(hMsg[0])}</p>
+  <h2>Gérer la carte</h2><p class="info">Ajoutez une photo à un produit avec le bouton « Photo ». Choisissez un badge « Coup de cœur » ou « Nouveau » et réordonnez avec ↑ ↓. Choisissez une rubrique, modifiez les noms, prix et descriptions, cochez « Épuisé » pour un produit indisponible aujourd'hui, puis enregistrez. Un prix vide s'affiche « Sur demande ».</p>
+  <div class="bar2"><select id="aCat" aria-label="Rubrique">${[R,B].map(g=>`<optgroup label="${GN[g]}">${C.filter(x=>x.g===g).map(x=>`<option value="${x.id}"${x.id===cur?' selected':''}>${esc(x.t)}</option>`).join('')}</optgroup>`).join('')}</select><button class="abtn" id="aAdd" type="button">+ Ajouter un produit</button></div>
+  <div id="aRows">${draft.map((x,i)=>rowEdit(x,i)).join('')}</div>
+  <div class="bar2" style="margin-top:16px"><button class="abtn gold" id="aSave" type="button">Enregistrer la rubrique</button><button class="abtn" id="aReset" type="button">Revenir à la carte d'origine</button></div>
+  <p class="stat" id="aStat" role="status"></p>`;
+  stat(lastMsg[0],lastMsg[1]);for(const k in MS)say(k,MS[k][0],MS[k][1]);
+  if(SET.hero&&SET.hero.t==='image')$('hPrev').style.backgroundImage='url("'+blob(SET.hero.id)+'")';
+  if(!assets)A.querySelectorAll('#hFile,.pfile').forEach(i=>{const l=i.closest('label');if(l)l.hidden=true});
+}
+function sDraft(){if(!draftS)draftS=C.map(c=>({id:c.id,g:c.g,t:c.t,cov:c.cov||'',base:BASE.some(b=>b.id===c.id),img:c.img||''}));return draftS}
+function rubRows(){const L=sDraft();return [R,B].map(g=>`<p class="lbl" style="margin-top:16px">${GN[g]}</p>`+L.map((c,i)=>c.g!==g?'':`<div class="cr"><span class="th" style="${c.cov?`background-image:url('${blob(c.cov)}')`:c.img?`background-image:url('img/${c.img}.jpg')`:''}"></span><div><input data-ci="${i}" value="${esc(c.t)}" aria-label="Nom de la rubrique" style="width:100%"></div><div class="acts"><button class="mv" type="button" data-cup="${i}" aria-label="Monter">↑</button><button class="mv" type="button" data-cdn="${i}" aria-label="Descendre">↓</button><label class="mbtn" style="display:inline-flex;align-items:center">Photo<input type="file" class="cfile" data-i="${i}" accept="image/*" hidden></label><button class="del" type="button" data-cdel="${i}" aria-label="Supprimer la rubrique ${esc(c.t)}">×</button></div></div>`).join('')).join('')}
+function moveCat(i,dir){const L=sDraft(),g=L[i].g;let j=i+dir;while(j>=0&&j<L.length&&L[j].g!==g)j+=dir;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];dirtyS=true;$('cRows').innerHTML=rubRows();cS('Ordre modifié — pensez à enregistrer')}
+const MS={};function say(id,m,b){MS[id]=[m,!!b];const e=$(id);if(e){e.textContent=m;e.classList.toggle('bad',!!b)}}
+const cS=(m,b)=>say('cStat',m,b);
+function rowEdit(x,i){
+  const sz=x.s?`<div class="sz">${Object.entries(x.s).map(([k,v])=>`<label>${k==='Entier'?'Entier':esc(k)} <input inputmode="numeric" data-i="${i}" data-sz="${esc(k)}" value="${v}" aria-label="Prix ${esc(k)}"></label>`).join('')}</div>`:'';
+  return `<div class="ar"><input class="nm" data-i="${i}" data-f="n" value="${esc(x.n)}" aria-label="Nom du produit">${x.s?'<span></span>':`<input class="pr" inputmode="numeric" data-i="${i}" data-f="p" value="${x.p??''}" placeholder="Sur demande" aria-label="Prix">`}<label class="tg"><input type="checkbox" data-i="${i}" data-f="off"${x.off?' checked':''}>Épuisé</label><select class="bsel" data-i="${i}" data-f="b" aria-label="Badge"><option value="">Sans badge</option><option value="coeur"${x.b==='coeur'?' selected':''}>Coup de cœur</option><option value="nouveau"${x.b==='nouveau'?' selected':''}>Nouveau</option></select><button class="mv" type="button" data-iup="${i}" aria-label="Monter">↑</button><button class="mv" type="button" data-idn="${i}" aria-label="Descendre">↓</button><button class="del" type="button" data-del="${i}" aria-label="Supprimer ${esc(x.n)}">×</button>${sz}<input class="ds" data-i="${i}" data-f="d" value="${esc(x.d)}" placeholder="Description (facultatif)" aria-label="Description"><div class="mrow">${x.img?`<img src="${blob(x.img)}" alt="">`:''}<label class="mbtn" style="display:inline-flex;align-items:center">${x.img?'Changer la photo':'Photo'}<input type="file" class="pfile" data-i="${i}" accept="image/*" hidden></label>${x.img?`<button class="mbtn" type="button" data-rmimg="${i}">Retirer la photo</button>`:''}</div></div>`;
+}
+let lastMsg=['',false];
+function stat(m,bad){lastMsg=[m,!!bad];const e=$('aStat');if(e){e.textContent=m;e.classList.toggle('bad',!!bad)}}
+const num=v=>{const t=String(v).replace(/[^\d]/g,'');return t?Number(t):null};
+A.addEventListener('input',e=>{if(e.target.dataset.ci!=null){sDraft()[+e.target.dataset.ci].t=e.target.value;dirtyS=true;cS('Modifications non enregistrées');return}
+  const t=e.target,i=+t.dataset.i;if(!draft||isNaN(i))return;const x=draft[i];
+  if(t.dataset.sz){const v=num(t.value);if(v!=null)x.s[t.dataset.sz]=v}
+  else if(t.dataset.f==='n')x.n=t.value;else if(t.dataset.f==='d')x.d=t.value;else if(t.dataset.f==='p')x.p=num(t.value);else if(t.dataset.f==='off')x.off=t.checked;else if(t.dataset.f==='b')x.b=t.value;
+  dirty=true;stat('Modifications non enregistrées')});
+let assets=null,hMsg=['',false];const hS=(m,b)=>{hMsg=[m,!!b];const e=$('hStat');if(e){e.textContent=m;e.classList.toggle('bad',!!b)}};
+async function up(file,okTypes,el){
+  if(!assets){el.textContent='Import impossible ici.';el.classList.add('bad');return null}
+  if(!okTypes.some(t=>file.type.startsWith(t))){el.textContent='Format non pris en charge.';el.classList.add('bad');return null}
+  if(file.size>50*1024*1024){el.textContent='Fichier trop lourd (50 Mo maximum).';el.classList.add('bad');return null}
+  el.classList.remove('bad');el.textContent='Import en cours… ne fermez pas la page.';
+  try{const r=await assets.upload(file);return r.id}catch(err){el.textContent='Échec de l\'import : '+(err&&err.message||'réessayez');el.classList.add('bad');return null}
+}
+A.addEventListener('change',async e=>{const t=e.target;
+  if(t.id==='hFile'&&t.files[0]){const f=t.files[0],id=await up(f,['image/','video/'],$('hStat'));if(!id)return;
+    const hero={id,t:f.type.startsWith('video/')?'video':'image'};
+    try{await saveSet({hero});SET.hero=hero;applyHero();lastMsg=['',false];drawAdmin();hS('Fond mis à jour ✓')}catch(err){hS('Échec de l\'enregistrement.',true)}return}
+  if(t.classList.contains('cfile')&&t.files[0]){const i=+t.dataset.i,id=await up(t.files[0],['image/'],$('cStat'));if(!id)return;sDraft()[i].cov=id;dirtyS=true;$('cRows').innerHTML=rubRows();cS('Photo ajoutée — pensez à enregistrer les rubriques');return}
+  if(t.classList.contains('pfile')&&t.files[0]){const i=+t.dataset.i,id=await up(t.files[0],['image/'],$('aStat'));if(!id)return;draft[i].img=id;dirty=true;$('aRows').innerHTML=draft.map(rowEdit).join('');stat('Photo ajoutée — pensez à enregistrer la rubrique');return}
+});
+A.addEventListener('change',e=>{if(e.target.id==='aCat'){if(dirty&&!confirmLeave()){e.target.value=cur;return}cur=e.target.value;draft=null;dirty=false;lastMsg=['',false];drawAdmin()}});
+function confirmLeave(){stat('Enregistrez ou annulez d\'abord les changements de cette rubrique.',true);return false}
+A.addEventListener('click',async e=>{const t=e.target;
+  if(t.dataset.iup!=null||t.dataset.idn!=null){const i=+(t.dataset.iup??t.dataset.idn),j=i+(t.dataset.iup!=null?-1:1);if(j<0||j>=draft.length)return;[draft[i],draft[j]]=[draft[j],draft[i]];dirty=true;$('aRows').innerHTML=draft.map(rowEdit).join('');stat('Ordre modifié — pensez à enregistrer');return}
+  if(t.dataset.cup!=null){moveCat(+t.dataset.cup,-1);return}
+  if(t.dataset.cdn!=null){moveCat(+t.dataset.cdn,1);return}
+  if(t.dataset.cdel!=null){const L=sDraft(),c=L[+t.dataset.cdel];if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Sûr ?';t.style.width='auto';t.style.padding='0 10px';cS('Cliquez « Sûr ? » pour supprimer « '+c.t+' ».',true);return}L.splice(+t.dataset.cdel,1);dirtyS=true;$('cRows').innerHTML=rubRows();cS('Rubrique retirée — pensez à enregistrer');return}
+  if(t.id==='nAdd'){const n=$('nT').value.trim();if(!n){cS('Donnez un nom à la rubrique.',true);return}sDraft().push({id:newId(),g:$('nG').value===B?B:R,t:n.slice(0,60),cov:'',base:false,img:''});$('nT').value='';dirtyS=true;$('cRows').innerHTML=rubRows();cS('Rubrique créée — enregistrez, puis ajoutez-y des produits.');return}
+  if(t.id==='cSave'){const L=sDraft();t.disabled=true;cS('Enregistrement…');
+    const st={order:L.map(c=>c.id),del:BASE.filter(b=>!L.some(c=>c.id===b.id)).map(b=>b.id),ren:{},img:{},custom:L.filter(c=>!c.base).map(c=>({id:c.id,g:c.g,t:c.t.trim()||'Rubrique'})),at:Date.now()};
+    L.forEach(c=>{if(c.base){const b=BASE.find(b=>b.id===c.id);if(c.t.trim()&&c.t.trim()!==b.t)st.ren[c.id]=c.t.trim()}if(c.cov)st.img[c.id]=c.cov});
+    try{await db.doc('menu/structure').set(st);dirtyS=false;draftS=null;drawAdmin();cS('Rubriques enregistrées ✓')}catch(err){cS('Échec. Réessayez.',true)}t.disabled=false;return}
+  if(t.id==='cReset'){t.disabled=true;try{await db.doc('menu/structure').delete();dirtyS=false;draftS=null;drawAdmin();cS('Rubriques d\'origine remises ✓')}catch(err){cS('Échec.',true);t.disabled=false}return}
+  if(t.id==='anSave'){const txt=$('anT').value.trim(),on=$('anOn').checked,st=$('anStat');if(on&&!txt){st.textContent='Écrivez le texte de l\'annonce.';st.classList.add('bad');return}
+    t.disabled=true;say('anStat','Enregistrement…');const ann={on,t:txt};try{await saveSet({ann});SET.ann=ann;applySet();say('anStat',on?'Annonce en ligne ✓':'Annonce masquée ✓')}catch(err){say('anStat','Échec. Réessayez.',true)}t.disabled=false;return}
+  if(t.dataset.rmimg!=null){draft[+t.dataset.rmimg].img='';dirty=true;$('aRows').innerHTML=draft.map(rowEdit).join('');stat('Photo retirée — pensez à enregistrer');return}
+  if(t.id==='hReset'){try{await saveSet({hero:null});SET.hero=null;applyHero();drawAdmin();hS('Fond d\'origine remis ✓')}catch(err){hS('Échec.',true)}return}
+  if(t.id==='sSave'){const wa=$('sWa').value;
+    if(!waNum(wa)){say('sStat','Numéro WhatsApp invalide.',true);return}
+    t.disabled=true;say('sStat','Enregistrement…');
+    try{await saveSet({wa:waNum(wa)});SET.wa=waNum(wa);applySet();say('sStat','Numéro enregistré ✓')}catch(err){say('sStat','Échec. Réessayez.',true)}t.disabled=false;return}
+  if(t.dataset.del!=null){draft.splice(+t.dataset.del,1);dirty=true;$('aRows').innerHTML=draft.map(rowEdit).join('');stat('Produit retiré — pensez à enregistrer')}
+  else if(t.id==='aAdd'){draft.push({n:'Nouveau produit',p:null,s:null,d:'',off:false,img:'',b:''});dirty=true;$('aRows').innerHTML=draft.map(rowEdit).join('');const ins=A.querySelectorAll('.nm');ins[ins.length-1].select();ins[ins.length-1].focus()}
+  else if(t.id==='aSave'){const items=draft.filter(x=>x.n.trim()).map(x=>({...x,n:x.n.trim(),d:x.d.trim()}));t.disabled=true;stat('Enregistrement…');
+    try{await db.doc('menu/'+cur).set({items,at:Date.now()});dirty=false;draft=null;stat('Enregistré ✓ La carte est à jour.');}catch(err){stat('Échec de l\'enregistrement. Réessayez.',true)}t.disabled=false}
+  else if(t.id==='aReset'){t.disabled=true;try{await db.doc('menu/'+cur).delete();dirty=false;draft=null;drawAdmin();stat('Rubrique remise comme sur la carte imprimée.')}catch(err){stat('Échec. Réessayez.',true);t.disabled=false}}
+});
+$('logout').addEventListener('click',()=>{API.pw='';try{sessionStorage.removeItem('velora-pw')}catch(e){}openAdmin()});
+drawHome();route();
+}
+</script>
+</body>
+</html>
