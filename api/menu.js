@@ -1,4 +1,4 @@
-import { list } from '@vercel/blob';
+import { list, readText } from './_store.js';
 
 // Renvoie les réglages et modifications de la carte enregistrés par l'admin.
 export default async function handler(req, res) {
@@ -7,10 +7,10 @@ export default async function handler(req, res) {
     const { blobs } = await list({ prefix: 'data/menu-' });
     if (!blobs.length) return res.status(200).json({});
     blobs.sort((x, y) => new Date(y.uploadedAt) - new Date(x.uploadedAt));
-    const r = await fetch(blobs[0].url, { cache: 'no-store' });
-    if (!r.ok) return res.status(200).json({});
-    return res.status(200).json(await r.json());
+    const t = await readText(blobs[0]);
+    return res.status(200).json(t ? JSON.parse(t) : {});
   } catch (e) {
+    console.error('menu', e);
     return res.status(200).json({});
   }
 }
